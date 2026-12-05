@@ -148,3 +148,12 @@ document.addEventListener("keydown", (event) => {
     closeModal();
   }
 });
+
+function openExternalMap(event, url) {
+  const popup = window.open(url, "_blank", "noopener,noreferrer");
+  // If popups or new tabs are blocked by a sandbox/preview environment, navigate directly
+  if (!popup || popup.closed || typeof popup.closed === "undefined") {
+    event.preventDefault();
+    window.location.href = url;
+  }
+}
